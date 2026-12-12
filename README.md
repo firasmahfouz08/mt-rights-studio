@@ -1,0 +1,1 @@
+# mt-rights-studio
