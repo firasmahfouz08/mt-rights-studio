@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>MT RIGHTS STUDIO</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#090b14;
+  --panel:#111522;
+  --panel2:#171d2d;
+  --line:#252d40;
+  --text:#f4f6ff;
+  --muted:#929bb1;
+  --blue:#6585ff;
+  --purple:#9769ff;
+  --green:#48d6a0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'IBM Plex Sans Arabic',Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+  height:72px;padding:0 5%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+  background:#0c0f19;position:sticky;top:0;z-index:10;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:42px;height:42px;border-radius:13px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:grid;place-items:center;font-weight:800;font-size:19px;
+}
+.brand h2{font-size:16px;margin:0;letter-spacing:1px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.status{font-size:11px;color:var(--green);background:#123328;padding:7px 12px;border-radius:30px}
+main{max-width:1200px;margin:auto;padding:34px 20px 70px}
+.hero{margin-bottom:30px}
+.hero h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px;font-weight:800}
+.hero h1 span{
+  background:linear-gradient(90deg,#7b9aff,#bd8aff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);font-size:13px;margin:0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:19px;padding:22px;margin-bottom:18px;
+  min-width:0;
+}
+.panel-title{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.step{
+  width:32px;height:32px;border-radius:10px;
+  background:#202b4b;color:#9db3ff;display:grid;place-items:center;
+  font-weight:700;font-size:13px;
+}
+.panel-title h3{margin:0;font-size:15px}
+.panel-title small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.upload{
+  border:1px dashed #465273;border-radius:14px;padding:26px 12px;
+  text-align:center;background:#141a2a;transition:.2s;
+}
+.upload:hover{border-color:var(--blue);background:#19213a}
+.upload .symbol{font-size:30px;margin-bottom:8px}
+.upload strong{font-size:13px;display:block}
+.upload p{font-size:11px;color:var(--muted);margin:6px 0}
+.upload input{display:none}
+.upload-btn{
+  display:inline-block;margin-top:10px;background:#29375e;
+  color:#dce5ff;border-radius:9px;padding:9px 17px;
+  font-size:12px;cursor:pointer;
+}
+.file-name{font-size:11px;color:var(--green);margin-top:12px;overflow-wrap:anywhere}
+.field{margin-top:17px}
+.field label{display:block;font-size:12px;margin-bottom:8px;color:#cbd3e6}
+textarea,input[type=text],select{
+  width:100%;background:#0c111e;color:white;border:1px solid var(--line);
+  border-radius:10px;padding:12px;outline:none;font-size:13px;
+}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus,select:focus{border-color:var(--blue)}
+select{cursor:pointer}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+input[type=range]{width:100%;accent-color:#8298ff}
+.range-value{color:#9cb1ff;font-size:11px;float:left;direction:ltr}
+.preview{
+  background:#070a11;border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;position:relative;min-height:220px;
+  display:flex;align-items:center;justify-content:center;
+}
+.preview video{display:block;width:100%;max-height:420px;object-fit:contain}
+.preview-empty{text-align:center;color:var(--muted);padding:45px 10px}
+.preview-empty .symbol{font-size:35px}
+.watermark{
+  position:absolute;max-width:28%;max-height:25%;object-fit:contain;
+  pointer-events:none;filter:drop-shadow(0 2px 5px #0009);
+}
+.watermark.top-right{top:4%;right:4%}
+.watermark.top-left{top:4%;left:4%}
+.watermark.bottom-right{bottom:4%;right:4%}
+.watermark.bottom-left{bottom:4%;left:4%}
+.watermark.center{top:50%;left:50%;transform:translate(-50%,-50%)}
+.watermark.hidden{display:none}
+.preview-caption{font-size:10px;color:var(--muted);margin-top:9px}
+.btn{
+  border:0;border-radius:11px;padding:13px 18px;font-weight:700;
+  font-size:13px;transition:.2s;
+}
+.btn-primary{background:linear-gradient(110deg,#557dff,#9065ef);color:white}
+.btn-primary:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.btn-secondary{background:#222b40;color:#dce4fa}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:flex;gap:10px;margin-top:17px}
+.actions button{flex:1}
+.full{width:100%;margin-top:14px}
+.progress{height:7px;border-radius:20px;background:#252d40;overflow:hidden;margin-top:15px;display:none}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#6086ff,#a26aff);transition:width .15s}
+.message{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
+.message.success{color:var(--green)}
+.message.error{color:#ff8282}
+.footer{text-align:center;color:#626d84;font-size:11px;margin-top:30px}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}
+ main{padding:25px 13px 50px}
+ .panel{padding:17px}
+ .topbar{padding:0 15px}
+ .status{font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">MT</div>
+    <div>
+      <h2>MT RIGHTS STUDIO</h2>
+      <small>CREATE · PROTECT · PUBLISH</small>
+    </div>
+  </div>
+  <div class="status">● STUDIO READY</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>اصنع محتواك. <span>واحفظ حقوقك.</span></h1>
+    <p>استوديو MT لإعداد الأخبار والفيديوهات وحماية هويتك البصرية.</p>
+  </section>
+
+  <div class="layout">
+    <div>
+      <section class="panel">
+        <div class="panel-title">
+          <div class="step">01</div>
+          <div><h3>تفاصيل المنشور</h3><small>اكتب الخبر الذي تريد نشره</small></div>
+        </div>
+        <div class="field">
+          <label>عنوان الخبر (اختياري)</label>
+          <input type="text" id="headline" placeholder="اكتب عنوان الخبر...">
+        </div>
+        <div class="field">
+          <label>نص المنشور على X</label>
+          <textarea id="postText" placeholder="اكتب تفاصيل الخبر هنا..."></textarea>
+        </div>
+        <button class="btn btn-secondary full" id="copyText">نسخ نص المنشور</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <div class="step">02</div>
+          <div><h3>رفع الفيديو</h3><small>اختر الفيديو الذي تريد إضافة الحقوق إليه</small></div>
+        </div>
+        <label class="upload" for="videoInput">
+          <div class="symbol">🎬</div>
+          <strong>ارفع الفيديو الخاص بك</strong>
+          <p>اختر ملف فيديو من جهازك</p>
+          <span class="upload-btn">اختيار الفيديو</span>
+          <input type="file" id="videoInput" accept="video/*">
+        </label>
+        <div class="file-name" id="videoName"></div>
+        <div class="message" id="videoInfo">لم يتم اختيار فيديو بعد.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <div class="step">03</div>
+          <div><h3>شعار الحقوق</h3><small>ارفع شعارك للتحكم به داخل الفيديو</small></div>
+        </div>
+        <label class="upload" for="logoInput">
+          <div class="symbol">©️</div>
+          <strong>ارفع صورة الحقوق أو الشعار</strong>
+          <p>يفضل PNG بخلفية شفافة</p>
+          <span class="upload-btn">اختيار الشعار</span>
+          <input type="file" id="logoInput" accept="image/*">
+        </label>
+        <div class="file-name" id="logoName"></div>
+
+        <div class="field">
+          <label>مكان ظهور الحقوق</label>
+          <select id="position">
+            <option value="top-right">أعلى اليمين</option>
+            <option value="top-left">أعلى اليسار</option>
+            <option value="bottom-right" selected>أسفل اليمين</option>
+            <option value="bottom-left">أسفل اليسار</option>
+            <option value="center">منتصف الفيديو</option>
+          </select>
+        </div>
+
+        <div class="controls">
+          <div class="field">
+            <label>حجم الشعار <span class="range-value" id="sizeValue">20%</span></label>
+            <input type="range" id="size" min="5" max="45" value="20">
+          </div>
+          <div class="field">
+            <label>الشفافية <span class="range-value" id="opacityValue">85%</span></label>
+            <input type="range" id="opacity" min="10" max="100" value="85">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="panel">
+        <div class="panel-title">
+          <div class="step">04</div>
+          <div><h3>معاينة الفيديو</h3><small>شاهد النتيجة قبل التصدير</small></div>
+        </div>
+        <div class="preview" id="preview">
+          <div class="preview-empty" id="emptyPreview">
+            <div class="symbol">▶</div>
+            <strong>معاينة الفيديو</strong>
+            <p style="font-size:11px">ارفع فيديو لمشاهدة المعاينة هنا</p>
+          </div>
+          <video id="video" controls playsinline style="display:none"></video>
+          <img id="previewLogo" class="watermark hidden" alt="حقوق الفيديو">
+        </div>
+        <div class="preview-caption">المعاينة تعرض موضع الشعار وحجمه وشفافيته.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <div class="step">05</div>
+          <div><h3>تصدير الفيديو</h3><small>احفظ نسخة الفيديو بعد إضافة الحقوق</small></div>
+        </div>
+        <div class="message">
+          سيتم تسجيل الفيديو من بدايته إلى نهايته مع الشعار والصوت إن كان المتصفح يدعم التقاط المسارات الصوتية. لا يفرض الموقع مدة قصوى، لكن إمكانيات الجهاز قد تؤثر على الملفات الطويلة.
+        </div>
+        <button class="btn btn-primary full" id="exportBtn" disabled>⬇ تصدير الفيديو بالحقوق</button>
+        <div class="progress" id="progress"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="message" id="exportStatus">ارفع فيديو وشعاراً للبدء.</div>
+        <button class="btn btn-secondary full" id="downloadBtn" style="display:none">تحميل الفيديو النهائي</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <div class="step">06</div>
+          <div><h3>النشر على X</h3><small>تجهيز المحتوى للنشر</small></div>
+        </div>
+        <div class="message">
+          النشر المباشر يحتاج ربطاً رسمياً بحساب X وخادماً آمناً. هذه النسخة تتيح لك تصدير الفيديو ونسخ الخبر، ثم نشرهما يدوياً.
+        </div>
+        <button class="btn btn-secondary full" id="openX">فتح X للنشر ↗</button>
+      </section>
+    </div>
+  </div>
+  <div class="footer">MT RIGHTS STUDIO · BUILT FOR CREATORS</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const video = $('video');
+const videoInput = $('videoInput');
+const logoInput = $('logoInput');
+const previewLogo = $('previewLogo');
+
+let videoURL = null;
+let logoURL = null;
+let logoImage = null;
+let outputURL = null;
+let recorder = null;
+let chunks = [];
+let recording = false;
+let animationFrame = null;
+
+function formatBytes(bytes) {
+  if (!bytes) return '0 MB';
+  const units = ['B','KB','MB','GB'];
+  const i = Math.min(Math.floor(Math.log(bytes)/Math.log(1024)),3);
+  return (bytes/Math.pow(1024,i)).toFixed(2)+' '+units[i];
+}
+
+function updatePreview() {
+  const position = $('position').value;
+  const size = Number($('size').value);
+  const opacity = Number($('opacity').value)/100;
+
+  previewLogo.className = 'watermark ' + position;
+  previewLogo.style.width = size + '%';
+  previewLogo.style.opacity = opacity;
+  $('sizeValue').textContent = size + '%';
+  $('opacityValue').textContent = Math.round(opacity*100) + '%';
+  previewLogo.classList.toggle('hidden', !logoURL);
+}
+
+videoInput.addEventListener('change', () => {
+  const file = videoInput.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith('video/')) {
+    alert('الرجاء اختيار ملف فيديو صحيح.');
+    return;
+  }
+
+  if (videoURL) URL.revokeObjectURL(videoURL);
+  videoURL = URL.createObjectURL(file);
+  video.src = videoURL;
+  video.style.display = 'block';
+  $('emptyPreview').style.display = 'none';
+  $('videoName').textContent = '✓ ' + file.name;
+  $('videoInfo').textContent = 'حجم الملف: ' + formatBytes(file.size);
+  $('exportStatus').textContent = 'تم تحميل الفيديو. ارفع شعار الحقوق للمتابعة.';
+  checkReady();
+});
+
+logoInput.addEventListener('change', () => {
+  const file = logoInput.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    alert('الرجاء اختيار صورة صحيحة.');
+    return;
+  }
+
+  if (logoURL) URL.revokeObjectURL(logoURL);
+  logoURL = URL.createObjectURL(file);
+  logoImage = new Image();
+
+  logoImage.onload = () => {
+    previewLogo.src = logoURL;
+    $('logoName').textContent = '✓ ' + file.name;
+    updatePreview();
+    checkReady();
+  };
+
+  logoImage.onerror = () => {
+    logoImage = null;
+    alert('تعذر قراءة صورة الشعار.');
+  };
+
+  logoImage.src = logoURL;
+});
+
+['position','size','opacity'].forEach(id => {
+  $(id).addEventListener('input', updatePreview);
+});
+
+function checkReady() {
+  $('exportBtn').disabled = !(video.src && logoImage && video.readyState >= 1);
+}
+
+video.addEventListener('loadedmetadata', checkReady);
+
+$('copyText').addEventListener('click', async () => {
+  const headline = $('headline').value.trim();
+  const body = $('postText').value.trim();
+  const text = [headline,body].filter(Boolean).join('\n\n');
+
+  if (!text) {
+    alert('اكتب نص المنشور أولاً.');
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    $('copyText').textContent = '✓ تم نسخ المنشور';
+    setTimeout(()=>$('copyText').textContent='نسخ نص المنشور',1800);
+  } catch {
+    $('postText').focus();
+    $('postText').select();
+    alert('حدد النص وانسخه يدوياً.');
+  }
+});
+
+function getMimeType() {
+  const types = [
+    'video/mp4;codecs=h264,aac',
+    'video/mp4',
+    'video/webm;codecs=vp9,opus',
+    'video/webm;codecs=vp8,opus',
+    'video/webm'
+  ];
+  if (!window.MediaRecorder) return '';
+  return types.find(type => MediaRecorder.isTypeSupported(type)) || '';
+}
+
+function drawWatermark(ctx, width, height) {
+  const size = Number($('size').value)/100;
+  const opacity = Number($('opacity').value)/100;
+  const position = $('position').value;
+
+  const maxWidth = width * size;
+  const ratio = logoImage.width / logoImage.height;
+  let w = maxWidth;
+  let h = w / ratio;
+
+  if (h > height * .35) {
+    h = height * .35;
+    w = h * ratio;
+  }
+
+  const margin = Math.max(16, width * .035);
+  let x = margin;
+  let y = margin;
+
+  if (position.includes('right')) x = width - w - margin;
+  if (position.includes('bottom')) y = height - h - margin;
+
+  if (position === 'center') {
+    x = (width-w)/2;
+    y = (height-h)/2;
+  }
+
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  ctx.drawImage(logoImage,x,y,w,h);
+  ctx.restore();
+}
+
+function updateProgress() {
+  if (!recording) return;
+  const duration = video.duration;
+  if (Number.isFinite(duration) && duration > 0) {
+    const pct = Math.min(99,video.currentTime/duration*100);
+    $('progressBar').style.width = pct+'%';
+    $('exportStatus').textContent =
+      'جاري معالجة الفيديو: '+Math.floor(pct)+'%';
+  }
+  animationFrame = requestAnimationFrame(updateProgress);
+}
+
+function stopRecording() {
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+}
+
+$('exportBtn').addEventListener('click', async () => {
+  if (!video.src || !logoImage) return;
+
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+    $('exportStatus').textContent =
+      'هذا المتصفح لا يدعم تسجيل الفيديو بهذه الطريقة. جرّب متصفحاً حديثاً على الكمبيوتر.';
+    $('exportStatus').className = 'message error';
+    return;
+  }
+
+  const mimeType = getMimeType();
+  if (!mimeType) {
+    $('exportStatus').textContent =
+      'لا يوجد تنسيق تسجيل فيديو مدعوم في هذا المتصفح.';
+    $('exportStatus').className = 'message error';
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
+  if (!canvas.width || !canvas.height) {
+    alert('تعذر قراءة أبعاد الفيديو.');
+    return;
+  }
+
+  const stream = canvas.captureStream(30);
+
+  // محاولة إضافة صوت الفيديو الأصلي إذا كان المتصفح يدعم ذلك.
+  let sourceStream = null;
+  try {
+    const capture = video.captureStream || video.webkitCaptureStream;
+    if (capture) {
+      sourceStream = capture.call(video);
+      sourceStream.getAudioTracks().forEach(track => stream.addTrack(track));
+    }
+  } catch (e) {
+    console.warn('Audio capture unavailable',e);
+  }
+
+  chunks = [];
+  recording = true;
+  $('exportBtn').disabled = true;
+  $('downloadBtn').style.display = 'none';
+  $('progress').style.display = 'block';
+  $('progressBar').style.width = '0%';
+  $('exportStatus').className = 'message';
+  $('exportStatus').textContent = 'يتم تجهيز الفيديو...';
+
+  try {
+    recorder = new MediaRecorder(stream,{
+      mimeType,
+      videoBitsPerSecond: 8000000
+    });
+  } catch (error) {
+    stream.getTracks().forEach(track=>track.stop());
+    recording = false;
+    $('exportBtn').disabled = false;
+    $('exportStatus').textContent = 'تعذر بدء التصدير: '+error.message;
+    $('exportStatus').className = 'message error';
+    return;
+  }
+
+  recorder.ondataavailable = event => {
+    if (event.data && event.data.size) chunks.push(event.data);
+  };
+
+  recorder.onerror = () => {
+    recording = false;
+    $('exportBtn').disabled = false;
+    $('exportStatus').textContent = 'حدث خطأ أثناء تسجيل الفيديو.';
+    $('exportStatus').className = 'message error';
+  };
+
+  recorder.onstop = () => {
+    recording = false;
+    cancelAnimationFrame(animationFrame);
+    stream.getTracks().forEach(track=>track.stop());
+
+    if (sourceStream) {
+      sourceStream.getTracks().forEach(track=>track.stop());
+    }
+
+    if (outputURL) URL.revokeObjectURL(outputURL);
+
+    const blob = new Blob(chunks,{type:mimeType});
+    outputURL = URL.createObjectURL(blob);
+
+    const extension = mimeType.includes('mp4') ? 'mp4' : 'webm';
+    $('downloadBtn').dataset.filename = 'MT-RIGHTS-VIDEO.'+extension;
+    $('downloadBtn').style.display = 'block';
+    $('progressBar').style.width = '100%';
+    $('exportStatus').textContent =
+      '✓ اكتمل التصدير. حجم الفيديو النهائي: '+formatBytes(blob.size);
+    $('exportStatus').className = 'message success';
+    $('exportBtn').disabled = false;
+  };
+
+  recorder.start(1000);
+
+  video.pause();
+  video.currentTime = 0;
+
+  const renderFrame = () => {
+    if (!recording) return;
+    ctx.drawImage(video,0,0,canvas.width,canvas.height);
+    drawWatermark(ctx,canvas.width,canvas.height);
+    animationFrame = requestAnimationFrame(renderFrame);
+  };
+
+  video.addEventListener('ended',stopRecording,{once:true});
+
+  try {
+    await video.play();
+    renderFrame();
+    updateProgress();
+    $('exportStatus').textContent = 'بدأ تصدير الفيديو...';
+  } catch (error) {
+    stopRecording();
+    $('exportStatus').textContent =
+      'تعذر تشغيل الفيديو. اضغط تشغيل الفيديو أولاً ثم حاول التصدير.';
+    $('exportStatus').className = 'message error';
+  }
+});
+
+$('downloadBtn').addEventListener('click', () => {
+  if (!outputURL) return;
+  const a = document.createElement('a');
+  a.href = outputURL;
+  a.download = $('downloadBtn').dataset.filename || 'MT-RIGHTS-VIDEO';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
+
+$('openX').addEventListener('click', () => {
+  window.open('https://x.com/compose/post','_blank','noopener');
+});
+
+updatePreview();
+</script>
+</body>
+</html>
